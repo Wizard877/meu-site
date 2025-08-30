@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Fundo Romântico Animado</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at bottom, #2a003d, #1a001f);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* Partículas brilhantes */
+  .spark {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    width: 3px;
+    height: 3px;
+    animation: sparkle 5s linear infinite;
+  }
+
+  @keyframes sparkle {
+    0% { transform: translateY(0) scale(0.5); opacity: 0.2; }
+    50% { transform: translateY(-50vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+  }
+
+  /* Corações flutuantes */
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    opacity: 0.8;
+    animation: rise 10s linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(0.5); opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Texto central */
+  .container {
+    z-index: 1;
+    cursor: pointer;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  svg text {
+    font-size: 8vw;
+    font-weight: bold;
+    fill: url(#grad);
+    animation: pulse 2s infinite ease-in-out;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px #ff66cc); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 20px #ff99ee); }
+  }
+
+  @media screen and (max-width: 520px) {
+    .heart { font-size: 12px !important; }
+    svg text { font-size: 12vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fundo -->
+<div class="hearts"></div>
+<div class="spark-container"></div>
+
+<!-- Texto central -->
+<div class="container">
+  <svg viewBox="0 0 500 200">
+    <defs>
+      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#ff66cc;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#ff99ee;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    <text x="50%" y="50%">EU TE AMO 💖</text>
+  </svg>
+  <div class="mo-container"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mojs/core"></script>
+<script>
+  // Partículas brilhantes (menos no mobile)
+  function createSpark() {
+    if(window.innerWidth < 520 && Math.random() > 0.5) return;
+    const spark = document.createElement("div");
+    spark.classList.add("spark");
+    spark.style.left = Math.random() * 100 + "vw";
+    spark.style.width = spark.style.height = (Math.random() * 3 + 2) + "px";
+    spark.style.animationDuration = (Math.random() * 5 + 3) + "s";
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 8000);
+  }
+  setInterval(createSpark, 300);
+
+  // Corações flutuando
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    document.querySelector(".hearts").appendChild(heart);
+    heart.style.left = Math.random() * 100 + "vw";
+    let size = (Math.random() * 20 + 15);
+    if(window.innerWidth < 520) size = size / 1.5;
+    heart.style.fontSize = size + "px";
+    heart.style.color = ["#ff66cc","#ff99ee","#ff4d99","#ff1a75"][Math.floor(Math.random()*4)];
+    let duration = (Math.random() * 5 + 5);
+    if(window.innerWidth < 520) duration = duration / 1.5;
+    heart.style.animationDuration = duration + "s";
+    setTimeout(() => heart.remove(), duration*1000);
+  }
+  setInterval(createHeart, 600);
+
+  // Explosão de corações ao clicar
+  const burst = new mojs.Burst({
+    parent: '.mo-container',
+    radius: { 0: 150 },
+    count: 12,
+    children: {
+      shape: 'heart',
+      radius: { 8: 20 },
+      fill: { '#ff66cc': '#ff99ee' },
+      duration: 3000,
+      easi
